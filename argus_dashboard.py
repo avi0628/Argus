@@ -142,8 +142,12 @@ a {color: var(--ember);} a:hover {text-decoration: underline;}
 .real {color: var(--green); font-weight: 600;} .sim {color: var(--amber); font-weight: 600;}
 .section-label {font: 600 12px/16px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); margin: 20px 0 8px;}
 
-@media (max-width: 900px) {
+/* breakpoints allow for the 300px sidebar, which narrows the content column */
+@media (max-width: 1080px) {
   .hero {grid-template-columns: 1fr; gap: 20px;}
+  .steps {grid-template-columns: repeat(3, minmax(0, 1fr));}
+}
+@media (max-width: 1000px) {
   .stats {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;}
   .steps {grid-template-columns: 1fr 1fr;}
 }
