@@ -49,43 +49,113 @@ SAT_COLORS = ("#FF6B2C", "#FFB547", "#5AA9E6", "#3DDC97", "#C792EA", "#F78C6C", 
 
 CSS = """
 <style>
-.block-container {padding-top: 3.4rem; padding-bottom: 3rem; max-width: 1400px;}
-[data-testid="stMetric"] {background: #121A2B; border: 1px solid #22304A; border-radius: 10px; padding: 12px 14px;}
-[data-testid="stMetricLabel"] p {font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: #9AA6B8;}
-[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] *, [data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * {
-  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;}
-[data-testid="stMetricValue"] {font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-variant-numeric: tabular-nums; font-size: clamp(1.1rem, 1.75vw, 1.65rem);}
-[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {white-space: normal !important; overflow: visible !important;
-  text-overflow: clip !important;}
-[data-testid="stMetricDelta"] {font-size: .8rem;}
-.argus-top {display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;}
-.argus-top > div:first-child {flex: 1 1 560px;} .argus-top .status {flex: 0 0 auto;}
-.argus-title {font-size: 2.1rem; font-weight: 800; letter-spacing: .14em; color: #fff; line-height: 1.1;}
-.argus-title span {color: #FF6B2C;}
-.argus-sub {color: #AEB8C8; font-size: .95rem; margin: 4px 0 10px;}
-.chip {display: inline-block; padding: 3px 10px; border: 1px solid #22304A; border-radius: 999px; font-size: .78rem;
-  margin: 0 6px 6px 0; color: #C9D2E0; background: #0F1626;}
-.chip b {color: #FFB547; font-weight: 600;}
-.mono {font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums;}
-.status {border: 1px solid #22304A; background: #0F1626; border-radius: 10px; padding: 8px 12px; font-size: .8rem;
-  color: #C9D2E0; min-width: 250px;}
-.status .row {display: flex; align-items: center; gap: 8px; margin: 2px 0;}
-.beacon {width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none;}
-.beacon.ok {background: #3DDC97; box-shadow: 0 0 0 0 rgba(61,220,151,.6); animation: pulse 2.2s infinite;}
-.beacon.warn {background: #FFB547;}
-@keyframes pulse {0% {box-shadow: 0 0 0 0 rgba(61,220,151,.55);} 70% {box-shadow: 0 0 0 7px rgba(61,220,151,0);}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600&display=swap');
+:root {
+  --bg: #070B14; --surface: #0E1524; --surface-2: #141D30; --border: #22304A;
+  --text: #E8ECF2; --text-muted: #9AA6B8; --text-faint: #7D8AA3;
+  --ember: #FF6B2C; --amber: #FFB547; --blue: #5AA9E6; --green: #3DDC97; --red: #F2545B;
+  --display: 'Space Grotesk', 'Inter', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+html, body, .stApp, .stMarkdown, button, input, select, textarea {font-family: var(--body);}
+.stApp {background: var(--bg);}
+h1, h2, h3, h4 {font-family: var(--display) !important; letter-spacing: -.01em;}
+.block-container {padding-top: 3rem; padding-bottom: 4rem; max-width: 1240px;}
+a {color: var(--ember);} a:hover {text-decoration: underline;}
+:focus-visible {outline: 2px solid var(--ember) !important; outline-offset: 2px;}
+.mono {font-family: var(--mono); font-variant-numeric: tabular-nums;}
+.label {font: 600 12px/16px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint);}
+
+/* hero */
+.hero {display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: stretch;
+  margin: 4px 0 8px;}
+.hero h1 {font: 600 40px/46px var(--display); color: var(--text); margin: 10px 0 12px; padding: 0;}
+.hero h1 em {font-style: normal; color: var(--ember);}
+.hero p {font: 400 16px/24px var(--body); color: var(--text-muted); max-width: 60ch; margin: 0;}
+.brand {font: 600 13px/16px var(--display); letter-spacing: .32em; color: var(--text);}
+.brand b {color: var(--ember);}
+.lead {background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;}
+.lead .num {font: 600 56px/56px var(--mono); color: var(--ember); font-variant-numeric: tabular-nums;}
+.lead .num small {font-size: 22px; color: var(--text-muted); margin-left: 6px;}
+.lead .vs {display: flex; gap: 16px; align-items: baseline; font: 400 14px/20px var(--body); color: var(--text-muted);}
+.lead .vs .mono {color: var(--blue); font-size: 18px;}
+.delta {display: inline-block; font: 600 13px/18px var(--body); color: var(--green); background: rgba(61,220,151,.12);
+  border-radius: 6px; padding: 2px 8px;}
+.bar {height: 8px; border-radius: 4px; background: var(--surface-2); position: relative; overflow: hidden;}
+.bar i {position: absolute; inset: 0 auto 0 0; border-radius: 4px;}
+
+/* provenance line */
+.prov {display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font: 400 13px/20px var(--body);
+  color: var(--text-muted); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 10px 0; margin: 20px 0 24px;}
+.prov .mono {color: var(--text);}
+.beacon {width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: 1px;}
+.beacon.ok {background: var(--green); animation: pulse 2.4s infinite;}
+.beacon.warn {background: var(--amber);}
+@keyframes pulse {0% {box-shadow: 0 0 0 0 rgba(61,220,151,.5);} 70% {box-shadow: 0 0 0 7px rgba(61,220,151,0);}
   100% {box-shadow: 0 0 0 0 rgba(61,220,151,0);}}
 @media (prefers-reduced-motion: reduce) {.beacon.ok {animation: none;}}
-.section-label {font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #7D8AA3; margin: 14px 0 6px;}
-.card {background: #121A2B; border: 1px solid #22304A; border-radius: 12px; padding: 14px 16px; height: 100%;}
-.card h4 {margin: 0 0 6px; font-size: 1rem; color: #fff;}
-.card p {margin: 0; color: #AEB8C8; font-size: .9rem; line-height: 1.45;}
-.card .big {font-size: 1.6rem; font-weight: 700;}
-.pill {display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-right: 6px;}
-.p1 {background: rgba(255,107,44,.18); color: #FF8A4C;} .p2 {background: rgba(255,181,71,.16); color: #FFB547;}
-.p3 {background: rgba(125,138,163,.2); color: #AEB8C8;}
-.real {color: #3DDC97; font-weight: 600;} .sim {color: #FFB547; font-weight: 600;}
+
+/* stat tiles */
+.stats {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px;}
+.stat {background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;}
+.stat .v {font: 600 28px/34px var(--mono); color: var(--text); margin: 6px 0 4px; font-variant-numeric: tabular-nums;}
+.stat .c {font: 400 14px/20px var(--body); color: var(--text-muted);}
+.stat .c b {color: var(--blue); font-weight: 600;}
+
+/* sections, gap figure, steps */
+.sec {display: flex; align-items: baseline; gap: 12px; margin: 8px 0 4px;}
+.sec .n {font: 600 13px/16px var(--mono); color: var(--amber);}
+.sec h2 {font: 600 24px/30px var(--display) !important; margin: 0; padding: 0; color: var(--text);}
+.fig .gap-narrow {display: none;}
+.fig {background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 20px 8px; margin: 12px 0 8px;}
+.note {font: 400 14px/20px var(--body); color: var(--text-muted); max-width: 72ch;}
+.note b {color: var(--amber); font-weight: 600;}
+.steps {display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 16px 0 8px; counter-reset: step;}
+.step {background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px;}
+.step .n {font: 600 12px/16px var(--mono); color: var(--amber);}
+.step h3 {font: 600 18px/24px var(--display) !important; margin: 8px 0 6px; padding: 0; color: var(--text);}
+.step p {font: 400 14px/20px var(--body); color: var(--text-muted); margin: 0;}
+.step.hl {border-color: rgba(255,107,44,.55);}
+.step.hl h3 {color: var(--ember);}
+
+/* Streamlit widgets in tabs */
+[data-testid="stMetric"] {background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;}
+[data-testid="stMetricLabel"] p {font: 600 12px/16px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint);}
+[data-testid="stMetricValue"] {font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(1.2rem, 1.9vw, 1.75rem);}
+[data-testid="stMetricLabel"] *, [data-testid="stMetricValue"] *, [data-testid="stMetricDelta"] * {
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;}
+.stTabs [data-baseweb="tab-list"] {gap: 4px; border-bottom: 1px solid var(--border);}
+.stTabs [data-baseweb="tab"] {font: 600 15px/20px var(--body); padding: 10px 14px;}
+.stTabs [aria-selected="true"] {color: var(--ember) !important;}
+[data-testid="stAppDeployButton"] {display: none;}
+
+/* downlink queue cards (kept) */
+.card {background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; height: 100%;}
+.card h4 {margin: 0 0 6px; font: 600 16px/22px var(--display); color: var(--text);}
+.card p {margin: 0; color: var(--text-muted); font: 400 14px/20px var(--body);}
+.card .big {font: 600 28px/34px var(--mono);}
+.pill {display: inline-block; font: 600 11px/16px var(--mono); padding: 2px 8px; border-radius: 6px; margin-right: 8px;}
+.p1 {background: rgba(255,107,44,.18); color: #FF8A4C;} .p2 {background: rgba(255,181,71,.16); color: var(--amber);}
+.p3 {background: rgba(125,138,163,.2); color: var(--text-muted);}
+.real {color: var(--green); font-weight: 600;} .sim {color: var(--amber); font-weight: 600;}
+.section-label {font: 600 12px/16px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); margin: 20px 0 8px;}
+
+@media (max-width: 900px) {
+  .hero {grid-template-columns: 1fr; gap: 20px;}
+  .stats {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;}
+  .steps {grid-template-columns: 1fr 1fr;}
+}
+@media (max-width: 560px) {
+  .block-container {padding-top: 2.5rem;}
+  .hero h1 {font-size: 28px; line-height: 34px;}
+  .lead {padding: 18px;} .lead .num {font-size: 40px; line-height: 44px;}
+  .stat {padding: 12px 14px;} .stat .v {font-size: 22px; line-height: 28px;}
+  .steps {grid-template-columns: 1fr;}
+  .fig {padding: 8px 10px 4px;}
+  .fig .gap-wide {display: none;} .fig .gap-narrow {display: block;}
+}
 </style>
 """
 
@@ -169,11 +239,37 @@ def _hhmm(seconds: float) -> str:
     return f"T+{m // 60:02d}:{m % 60:02d}"
 
 
+def _gap_svg_compact() -> str:
+    """Phone version of the gap timeline: 06:00 to 24:00, larger text."""
+    x0, x1, h0, h1 = 20, 380, 6, 24
+    hx = lambda h: x0 + (x1 - x0) * (h - h0) / (h1 - h0)
+    mono = 'font-family="JetBrains Mono,ui-monospace,Consolas,monospace"'
+    p = [f'<svg class="gap-narrow" viewBox="0 0 400 190" width="100%" role="img" '
+         f'aria-label="Satellite passes versus daily fire peak">',
+         f'<rect x="{hx(13):.0f}" y="8" width="{hx(20) - hx(13):.0f}" height="142" rx="8" fill="{EMBER}" fill-opacity=".13"/>',
+         f'<text x="{hx(16.5):.0f}" y="28" fill="{EMBER}" font-size="15" font-weight="700" text-anchor="middle">Argus</text>',
+         f'<line x1="{x0}" y1="86" x2="{x1}" y2="86" stroke="{GREY}" stroke-width="2"/>']
+    for h in range(6, 25, 6):
+        p.append(f'<line x1="{hx(h):.0f}" y1="80" x2="{hx(h):.0f}" y2="92" stroke="{GREY}"/>')
+        p.append(f'<text x="{hx(h):.0f}" y="182" fill="#9AA6B8" font-size="14" text-anchor="middle" {mono}>{h:02d}:00</text>')
+    for h in (10.5, 13.5):
+        p.append(f'<circle cx="{hx(h):.0f}" cy="108" r="8" fill="{BLUE}"/>')
+        p.append(f'<text x="{hx(h):.0f}" y="134" fill="{BLUE}" font-size="13" text-anchor="middle" {mono}>{int(h)}:30</text>')
+    p.append(f'<text x="{x0}" y="160" fill="{BLUE}" font-size="14" font-weight="700">today\'s satellites</text>')
+    for h in (15.5, 18.5, 21.5):
+        p.append(f'<circle cx="{hx(h):.0f}" cy="64" r="8" fill="{EMBER}"/>')
+        p.append(f'<text x="{hx(h):.0f}" y="46" fill="{EMBER}" font-size="13" text-anchor="middle" {mono}>{int(h)}:30</text>')
+    p.append(f'<text x="{hx(16.5):.0f}" y="144" fill="{EMBER}" font-size="13" font-weight="700" '
+             f'text-anchor="middle">fire peak</text>')
+    p.append("</svg>")
+    return "".join(p)
+
+
 def _gap_svg() -> str:
     """24-hour timeline: today's fire satellites vs Argus passes vs the daily fire peak."""
     x0, x1 = 30, 770
     hx = lambda h: x0 + (x1 - x0) * h / 24
-    parts = [f'<svg viewBox="0 0 800 150" width="100%" role="img" aria-label="Satellite passes versus daily fire peak">',
+    parts = [f'<svg class="gap-wide" viewBox="0 0 800 150" width="100%" role="img" aria-label="Satellite passes versus daily fire peak">',
              f'<rect x="{hx(13):.0f}" y="10" width="{hx(20) - hx(13):.0f}" height="112" rx="8" fill="{EMBER}" fill-opacity=".13"/>',
              f'<text x="{hx(16.5):.0f}" y="116" fill="{EMBER}" font-size="12" font-weight="700" text-anchor="middle">daily fire peak</text>',
              f'<line x1="{x0}" y1="70" x2="{x1}" y2="70" stroke="{GREY}" stroke-width="2"/>']
@@ -197,6 +293,14 @@ def _gap_svg() -> str:
     return "".join(parts)
 
 
+def _stat(label: str, value: str, compare: str) -> str:
+    return f'<div class="stat"><div class="label">{label}</div><div class="v">{value}</div><div class="c">{compare}</div></div>'
+
+
+def _sec(n: str, title: str) -> str:
+    return f'<div class="sec"><span class="n">{n}</span><h2>{title}</h2></div>'
+
+
 def _card(title: str, body: str, big: str | None = None, color: str = "#fff") -> str:
     b = f'<div class="big" style="color:{color}">{big}</div>' if big else ""
     return f'<div class="card">{b}<h4>{title}</h4><p>{body}</p></div>'
@@ -207,7 +311,7 @@ def _card(title: str, body: str, big: str | None = None, color: str = "#fff") ->
 # ---------------------------------------------------------------------------
 def render() -> None:
     assert st is not None and pd is not None
-    st.set_page_config(page_title="Argus · Mission console", page_icon="🛰️", layout="wide")
+    st.set_page_config(page_title="Argus · Wildfire early warning from CubeSats", page_icon="🛰️", layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
 
     mtime = SNAPSHOT.stat().st_mtime if SNAPSHOT.exists() else 0.0
@@ -261,92 +365,92 @@ def render() -> None:
     planes = sorted({sp.ltan_hours for sp in result.config.satellites}) if hasattr(result.config, "satellites") else []
     ltan = " / ".join(f"{int(h):02d}:{int(round((h % 1) * 60)):02d}" for h in planes) or "15:30 / 18:30 / 21:30"
 
-    # ------------------------------------------------------------- header
+    # ------------------------------------------------------------- hero
     epoch = f"{lv.epoch:%d %b %Y %H:%M} UTC" if lv else f"{o.epoch_utc:%d %b %Y %H:%M} UTC"
-    chips = [f"<span class='chip'><b>Argus-{len(o.tracks)}</b> CubeSats · {len(planes) or 3} orbital planes</span>",
-             f"<span class='chip'>Sun-synchronous · crossing times <b class='mono'>{ltan}</b></span>",
-             f"<span class='chip'>{len(o.stations)} ground stations</span>",
-             "<span class='chip'>SDG 9 · also 11, 13, 15</span>"]
-    if lv:
-        chips.insert(2, f"<span class='chip'><b class='mono'>{lv.hotspots:,}</b> NASA fire hotspots in 24 h · "
-                        f"<b class='mono'>{len(o.zones)}</b> fires watched</span>")
-    beacon = "ok" if source_ok else "warn"
-    st.markdown(f"""
-<div class="argus-top">
-  <div>
-    <div class="argus-title">ARGUS <span>·</span> <span style="color:#fff;font-weight:600;letter-spacing:.02em;font-size:1.25rem">mission console</span></div>
-    <div class="argus-sub">Onboard-AI wildfire early warning from CubeSats, flying in the evening hours today's fire satellites miss.</div>
-    <div>{''.join(chips)}</div>
-  </div>
-  <div class="status">
-    <div class="row"><span class="beacon {beacon}"></span><b>{source_label}</b></div>
-    <div class="row"><span class="beacon" style="background:#5AA9E6"></span>Fire data epoch <span class="mono">{epoch}</span></div>
-    <div class="row"><span class="beacon" style="background:#7D8AA3"></span>Orbits: {o.backend}</div>
-  </div>
-</div>""", unsafe_allow_html=True)
-
-    # ------------------------------------------------------------- KPIs
-    st.markdown("<div class='section-label'>Headline results</div>", unsafe_allow_html=True)
-    k = st.columns(4)
+    first_notice = heur.hp_event_first_notice_min
     if covsum:
         a, t = covsum["argus_first_alert_h"], covsum["existing_first_alert_h"]
-        k[0].metric("First warning of a fire", f"{a:.1f} h", f"{a - t:+.1f} h vs today's {t:.1f} h ({(a - t) / t:+.0%})",
-                    delta_color="inverse", help="Average time from start of the window to the first alert, over today's "
-                    "real fires, with and without the six Argus satellites (simulation).")
+        lead = f"""
+  <div class="lead" role="group" aria-label="Average wait for the first warning of a fire">
+    <div class="label">Average wait for the first warning</div>
+    <div><div class="num">{a:.1f}<small>h</small></div>
+      <div class="bar" style="margin-top:14px" aria-hidden="true"><i style="width:{100 * a / t:.0f}%;background:var(--ember)"></i></div></div>
+    <div>
+      <div class="vs"><span>Today's fire satellites</span><span class="mono">{t:.1f} h</span></div>
+      <div class="bar" style="margin:8px 0 14px" aria-hidden="true"><i style="width:100%;background:var(--blue)"></i></div>
+      <span class="delta">{(a - t) / t:+.0%} with six Argus CubeSats</span>
+    </div>
+  </div>"""
     else:
-        k[0].metric("Satellites", f"{len(o.tracks)}")
-    k[1].metric("Urgent alerts on time", f"{heur.hp_timely}/{heur.hp_alerts}",
-                f"first-come-first-served: {fifo.hp_timely}/{fifo.hp_alerts}", delta_color="off", delta_arrow="off",
-                help="Alerts for real fires near people (WUI risk >= 0.6) delivered within 3 hours.")
-    k[2].metric("False alarms (fire-free scenes)", _pct(s.test_metrics["tile_false_alarm_rate"]),
-                f"physics test: {_pct(s.baseline_metrics.get('tile_false_alarm_rate', float('nan')))}",
-                delta_color="off", delta_arrow="off")
-    k[3].metric("AI model on the satellite", f"{e.deployed_variant.size_bytes_compressed / 1e3:.0f} kB",
-                e.deployed_name, delta_color="off", delta_arrow="off")
-    k = st.columns(4)
-    k[0].metric("First notice via relay", f"{heur.hp_event_first_notice_min:.1f} min"
-                if not math.isnan(heur.hp_event_first_notice_min) else "n/a",
-                f"ground stations only: {heur.hp_event_first_alert_min:.0f} min"
-                if not math.isnan(heur.hp_event_first_alert_min) else None, delta_color="off", delta_arrow="off")
-    k[1].metric("Fire-mapping accuracy (IoU)", f"{s.test_metrics['pixel_iou']:.2f}",
-                f"{s.test_metrics['pixel_iou'] - s.baseline_metrics.get('pixel_iou', 0):+.2f} vs physics test")
-    k[2].metric("Raw image → alert", f"{s.payload['reduction_vs_raw']:.0f}× smaller",
-                f"{s.payload['alert_kb']:.0f} kB alert", delta_color="off", delta_arrow="off")
-    if covsum:
-        k[3].metric("Longest blind gap", f"{covsum['combined_max_gap_h']:.1f} h",
-                    f"{covsum['combined_max_gap_h'] - covsum['existing_max_gap_h']:+.1f} h vs today", delta_color="inverse")
-    else:
-        k[3].metric("Data vs downlink capacity", f"{sch.load_ratio:.1f}×")
+        lead = f"""<div class="lead"><div class="label">Constellation</div><div class="num">{len(o.tracks)}</div>
+  <div class="vs">CubeSats in the scenario run</div></div>"""
+    st.markdown(f"""
+<div class="hero">
+  <div>
+    <div class="brand">ARGUS <b>·</b> MISSION CONSOLE</div>
+    <h1>Wildfires start in the hours satellites miss. <em>Argus watches them.</em></h1>
+    <p>Today's fire satellites pass at 10:30 and 13:30, but fires peak in the late afternoon. Argus is six small
+    CubeSats crossing at <span class="mono">{ltan}</span>, each with an AI that spots fire on board and sends a
+    {result.config.scheduler.relay_packet_bytes}-byte alert in minutes.</p>
+  </div>
+  {lead}
+</div>""", unsafe_allow_html=True)
 
-    tabs = st.tabs(["Overview", "Live fire map", "Coverage", "ArgusNet model", "Onboard hardware", "Downlink",
-                    "Captures", "Log"])
+    prov = [f'<span><span class="beacon {"ok" if source_ok else "warn"}"></span>{source_label}</span>',
+            f'<span>Fire data <span class="mono">{epoch}</span></span>']
+    if lv:
+        prov.append(f'<span><span class="mono">{lv.hotspots:,}</span> NASA hotspots in 24 h · '
+                    f'<span class="mono">{len(o.zones)}</span> fires watched</span>')
+    prov += [f'<span>{len(o.stations)} ground stations · orbits {o.backend}</span>',
+             '<span><span class="real">Real</span> data · <span class="sim">simulated</span> satellites</span>']
+    st.markdown(f'<div class="prov">{"".join(prov)}</div>', unsafe_allow_html=True)
 
-    # ------------------------------------------------------------- overview
+    fa_b = s.baseline_metrics.get("tile_false_alarm_rate", float("nan"))
+    tiles = [
+        _stat("Urgent alerts on time", f"{heur.hp_timely}/{heur.hp_alerts}",
+              f"first-come-first-served: <b>{fifo.hp_timely}/{fifo.hp_alerts}</b>"),
+        _stat("False alarms", _pct(s.test_metrics["tile_false_alarm_rate"]), f"physics test: <b>{_pct(fa_b)}</b>"),
+        _stat("First notice via relay", f"{first_notice:.1f} min" if not math.isnan(first_notice) else "n/a",
+              f"ground stations only: <b>{heur.hp_event_first_alert_min:.0f} min</b>"
+              if not math.isnan(heur.hp_event_first_alert_min) else ""),
+        _stat("AI model on the satellite", f"{e.deployed_variant.size_bytes_compressed / 1e3:.0f} kB",
+              f"from <b>{e.variants[0].size_bytes_compressed / 1e3:.0f} kB</b> · pruned + 8-bit"),
+    ]
+    st.markdown(f'<div class="stats">{"".join(tiles)}</div>', unsafe_allow_html=True)
+
+    tabs = st.tabs(["How it works", "Live fire map", "Coverage", "Onboard AI", "Downlink", "Data and log"])
+
+    # ------------------------------------------------------------- how it works
     with tabs[0]:
-        st.markdown("#### The gap: fires start when satellites aren't looking")
-        st.markdown(_gap_svg(), unsafe_allow_html=True)
+        st.markdown(_sec("01", "The gap: fires start when satellites aren't looking"), unsafe_allow_html=True)
+        st.markdown(f'<div class="fig">{_gap_svg()}{_gap_svg_compact()}</div>', unsafe_allow_html=True)
         li = (s.real or {}).get("late_ignitions", {}) if s.real else {}
         if li.get("afternoon_hotspots"):
-            st.caption(f"Measured from real data: {int(li['not_burning_at_morning_pass'])} of "
-                       f"{int(li['afternoon_hotspots'])} afternoon fires were not burning when Sentinel-2 imaged the "
-                       f"same place that morning. They started between today's satellite passes.")
-        c = st.columns(3)
-        c[0].markdown(_card("Evening orbits", f"Three orbital planes crossing at {ltan}, two satellites each, watch "
-                                              "the hours when fires peak.", "15:30 → 21:30", EMBER), unsafe_allow_html=True)
-        c[1].markdown(_card("AI on board", f"{s.model_name} finds fire pixels on the satellite itself, so no raw "
-                                           "image has to reach the ground first.",
-                            f"{e.deployed_variant.size_bytes_compressed / 1e3:.0f} kB", AMBER), unsafe_allow_html=True)
-        c[2].markdown(_card("Smart downlink", f"A {result.config.scheduler.relay_packet_bytes}-byte flash alert goes out "
-                                              "through a satellite relay; fires near people are sent first.",
-                            f"{heur.hp_event_first_notice_min:.0f} min" if not math.isnan(heur.hp_event_first_notice_min)
-                            else "relay", GREEN), unsafe_allow_html=True)
-        st.markdown("<div class='section-label'>Pipeline</div>", unsafe_allow_html=True)
-        st.markdown(
-            "1. **Live fires** from NASA FIRMS are grouped into fire events and scored by risk to nearby towns.  \n"
-            "2. **Orbits** of today's fire satellites (CelesTrak) and the Argus constellation are propagated with SGP4.  \n"
-            "3. **Detect**: ArgusNet marks fire pixels in each capture.  \n"
-            f"4. **Shrink**: a {s.payload.get('raw_scene_mb', 39.3):.1f} MB scene becomes a {s.payload['alert_kb']:.0f} kB alert product.  \n"
-            "5. **Prioritise**: the downlink scheduler sends the most urgent alerts first; flash alerts go via relay.")
+            st.markdown(f'<p class="note">Measured from real data: <b>{int(li["not_burning_at_morning_pass"])} of '
+                        f'{int(li["afternoon_hotspots"])}</b> afternoon fires were not burning when Sentinel-2 imaged '
+                        f'the same place that morning. They started between today\'s satellite passes.</p>',
+                        unsafe_allow_html=True)
+        st.markdown("<div style='height:24px'></div>" + _sec("02", "From photon to alert"), unsafe_allow_html=True)
+        steps = [
+            ("Live fires", "NASA FIRMS hotspots are grouped into fire events and scored by risk to nearby towns.", ""),
+            ("Real orbits", "Today's fire satellites and the six Argus CubeSats are flown with SGP4 over those fires.", ""),
+            ("Detect", f"{s.model_name.split(' ')[0]} marks fire pixels on board, in milliseconds per tile.", "hl"),
+            ("Shrink", f"A {s.payload.get('raw_scene_mb', 39.3):.1f} MB scene becomes a "
+                       f"{s.payload['alert_kb']:.0f} kB alert product.", ""),
+            ("Prioritise", "Flash alerts go out by relay; fires near people are sent down first.", ""),
+        ]
+        st.markdown('<div class="steps">' + "".join(
+            f'<div class="step {cls}"><div class="n">{i:02d}</div><h3>{h}</h3><p>{b}</p></div>'
+            for i, (h, b, cls) in enumerate(steps, 1)) + "</div>", unsafe_allow_html=True)
+        k = st.columns(3)
+        k[0].metric("Fire-mapping accuracy (IoU)", f"{s.test_metrics['pixel_iou']:.2f}",
+                    f"{s.test_metrics['pixel_iou'] - s.baseline_metrics.get('pixel_iou', 0):+.2f} vs physics test")
+        k[1].metric("Raw image → alert", f"{s.payload['reduction_vs_raw']:.0f}× smaller",
+                    f"{s.payload['alert_kb']:.0f} kB alert", delta_color="off", delta_arrow="off")
+        if covsum:
+            k[2].metric("Longest blind gap", f"{covsum['combined_max_gap_h']:.1f} h",
+                        f"{covsum['combined_max_gap_h'] - covsum['existing_max_gap_h']:+.1f} h vs today",
+                        delta_color="inverse")
 
     # ------------------------------------------------------------- live map
     with tabs[1]:
@@ -454,8 +558,9 @@ def render() -> None:
                 cols[2].image(_overlay(smp["tile"], smp["pred_mask"], (0, 255, 255)), caption=f"ArgusNet {smp['pred_px']} px")
                 cols[3].image(_heat(smp["prob"]), caption=f"conf {smp['confidence']:.2f} -> {smp['product']}")
 
-    # ------------------------------------------------------------- edge
-    with tabs[4]:
+    # ------------------------------------------------------------- edge (same tab as the model)
+    with tabs[3]:
+        st.markdown("#### Onboard hardware")
         dv = e.deployed_variant
         c = st.columns(4)
         c[0].metric("Deployed model", f"{dv.size_bytes_compressed / 1e3:.0f} kB", dv.precision, delta_color="off", delta_arrow="off")
@@ -480,7 +585,7 @@ def render() -> None:
             "onboard ArgusNet": dv.hardware[0].scene_energy_j if dv.hardware else 0.0}}), color=EMBER, height=260)
 
     # ------------------------------------------------------------- downlink
-    with tabs[5]:
+    with tabs[4]:
         st.markdown(f"#### Bandwidth-aware downlink · data offered is {sch.load_ratio:.1f}× what the passes can carry")
         alerts = [p for p in ob.products if p.kind == "ALERT"]
         scenes = [p for p in ob.products if p.kind != "ALERT"]
@@ -526,12 +631,14 @@ def render() -> None:
                    f"({ob.stats.get('cloud_saved_mb', 0):,.0f} MB saved). Relay speed is an assumption for an "
                    f"Iridium-SBD-class service.")
 
-    with tabs[6]:
+    with tabs[5]:
+        st.markdown("#### Captures")
         df = pd.DataFrame(ob.detections)
         only = st.checkbox("Only detections", value=True)
         st.dataframe((df[df["detected"]] if only else df).round(3), hide_index=True, height=500)
 
-    with tabs[7]:
+    with tabs[5]:
+        st.markdown("#### Run log")
         st.code("\n".join(logs) or "(no log)")
 
 
